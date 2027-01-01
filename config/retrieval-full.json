@@ -1,0 +1,10 @@
+{
+  "index": "outputs/indices/structured-rc3/index",
+  "index_manifest_sha256": "41551c9dc2b22417573f06f2123dfe03d67361849d75567bc782f767e41bbd99",
+  "embedding_model_dir": "~/.cache/huggingface/hub/models--BAAI--bge-m3/snapshots/5617a9f61b028005a4858fdac845db406aefb181",
+  "graph_enabled": true,
+  "reranker": "~/.cache/huggingface/hub/models--BAAI--bge-reranker-v2-m3/snapshots/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+  "graph": "outputs/stage4-v6/neo4j-g3-rc1",
+  "graph_manifest_sha256": "03fb8bcf5d93f2c0c69b3b2b5d8879590e5381d2fba6e5a5a131552eeede20b5",
+  "api_exclusions_sha256": "d9b3f0508b24a84ec1f7f11dd2e1880957a6a985d31b599c5d6bf5cf8dcb9d0f"
+}

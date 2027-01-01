@@ -1,0 +1,20 @@
+# Only the backend uses the root context. Runtime data is provisioned separately.
+**
+!requirements.txt
+!pyproject.toml
+!backend/**/*.py
+!backend/infrastructure/ingestion/llm_extraction/prompts/*.md
+!scripts/*.py
+!scripts/supervise_extraction.sh
+!config/pdf_audit_rules.json
+!config/pdf-extraction-exclusions.json
+!config/retrieval-full.json
+!run_api.py
+!mcp_servers.json
+!.env.example
+!README.md
+!ARCHITECTURE.md
+**/graphify-out/**
+**/__pycache__/**
+**/.env
+**/.env.*.py

@@ -1,0 +1,90 @@
+.env
+.env.*
+!.env.example
+!frontend/.env.local.example
+__pycache__/
+.pytest_cache/
+.DS_Store
+*.pyc
+vector_store/chroma/
+frontend/node_modules/
+frontend/.next/
+frontend/tsconfig.tsbuildinfo
+# Python
+.venv/
+*.egg-info/
+dist/
+build/
+# Docker
+# 数据与模型（不入库）
+data/raw/
+data/processed/
+# 评测报告输出
+reports/
+vector_store/
+outputs/
+training/lora/data/
+training/lora/data_pdf_v6/
+training/lora/output/
+training/lora/merged/
+.ruff_cache/
+.mypy_cache/
+data/processed/pdf_audit_report.*
+data/processed/mineru/
+
+# Generated caches and local secrets
+**/graphify-out/
+**/.env.local
+*.env.local
+
+# Local editor and assistant metadata
+.idea/
+.claude/
+.superpowers/
+
+# Internal planning and manuscript-production notes
+docs/superpowers/
+docs/thesis_planning/
+/tools/
+
+# Local graph previews/reproductions; data/kg/v2.0/ remains tracked.
+/data/kg/v2.0-reproduce-*/
+/data/kg/v2.0-preview-*/
+/data/kg/v2.1-r4b-provenance*/
+/data/kg/.DS_Store
+
+# Ephemeral screenshots from local v1.3 browser smoke checks
+output/playwright/
+
+# Local-only research and publication inputs
+/data/*
+!/data/kg/
+/data/kg/*
+!/data/kg/aliases.csv
+/output/
+/artifacts/
+/docs/resume/
+/docs/Personal/
+*.docx
+*.pdf
+*.pem
+*.key
+*.p12
+*.sqlite*
+*.db
+*.log
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.zip
+*.tar.gz
+.jbeval/
+*.tsbuildinfo
+node_modules/
+!/data/raw/
+/data/raw/*
+!/data/raw/sample_nacathode.md
+!/data/benchmark/
+/data/benchmark/*
+!/data/benchmark/qa_benchmark.jsonl

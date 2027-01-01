@@ -1,0 +1,2 @@
+paper_id,material_mention,formula,property,value,unit,value_raw,current_density_mA_g,c_rate,voltage_low_V,voltage_high_V,cycle_number,temperature_C,modality,evidence_quote,annotator,notes
+P064,ABC,,specific_capacity,125,mAh/g,125 mAh/g,,1,,,5,,text,ABC yielded 125 mAh/g.,synthetic,fixture only

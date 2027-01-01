@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite NaCathode if you use this research software."
+title: "NaCathode: Evidence-Grounded GraphRAG for Sodium-Ion Battery Cathode Research"
+version: "0.5.0"
+type: software
+license: MIT
+repository-code: "https://github.com/hdk789456123/NaCathode"
+authors:
+  - family-names: Hou
+    given-names: Dengke
+  - family-names: He
+    given-names: Tao
+  - family-names: Xu
+    given-names: Lina
+  - family-names: Xiao
+    given-names: Hongping
+  - family-names: Fang
+    given-names: Guoyong
