@@ -81,20 +81,24 @@ No compatible context in the sample.
 
 ```mermaid
 flowchart TB
+    P[原始 PDF] --> M[MinerU 解析]
+    P --> V[多模态抽取]
+    M --> I[子块与父块索引]
+    V --> G[快照与 Neo4j]
     U[Next.js 工作台] -->|HTTP| A[FastAPI]
-    A --> L[LangGraph 任务规划]
-    P[原始 PDF] --> M[MinerU 正文与版面解析]
-    P --> V[逐页渲染与多模态抽取]
-    M --> I[子块索引与父块目录]
-    V --> G[图谱快照与 Neo4j]
+    A --> L[LangGraph 规划]
     I --> R[混合检索与重排]
-    G --> Q[GraphRAG 与结构化查询]
     L --> R
-    L --> Q
-    R --> E[汇集证据与核对条件]
+    L --> Q[图谱检索与查询]
+    G --> Q
+    R --> E[按实验条件汇集证据]
     Q --> E
-    E --> F[生成答案与可信度评估]
-    F -->|SSE| U
+    E --> F[生成答案与核验]
+    F -->|SSE| O[回答、引文与可信度]
+    classDef input fill:#e5f0fc,stroke:#477ca3,color:#143755
+    classDef output fill:#dff4e9,stroke:#408269,color:#144935
+    class P,U input
+    class E,F,O output
 ```
 
 上图展示数据依赖。执行时，结构化图查询在检索节点之后按需运行。[工作流图](#智能体工作流)给出实际顺序。
@@ -180,19 +184,21 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    A[加载记忆与对话历史] --> B[理解问题与拆解任务]
-    B --> C[召回文档与图谱证据]
-    C --> D[按需查询 Neo4j]
-    D --> E{证据是否足够}
-    E -->|不足且可重查| R[改写查询 最多两次]
-    R --> C
-    E -->|证据充分或结束重查| M[按需补充 MCP 外部证据]
+    A[加载记忆与任务规划] --> B[检索与可选图查询]
+    B --> D{证据检查}
+    D -->|不足且可重查| R[改写查询 ≤ 2 次]
+    R --> B
+    D -->|结束检索| M[按需调用 MCP]
     M --> G[生成答案]
-    G --> V{核验答案}
-    V -->|需要且允许重写| W[重写一次并按需复核]
-    V -->|直接汇总| F[整理引文与可信度]
+    G --> V{答案核验}
+    V -->|允许纠错| W[重写与按需复核]
+    V -->|直接汇总| F[引文与可信度]
     W --> F
-    F --> T[按策略写入记忆]
+    F --> T[按策略保存记忆]
+    classDef retry fill:#fff2d9,stroke:#b98027,color:#673b05
+    classDef result fill:#dff4e9,stroke:#408269,color:#144935
+    class R,W retry
+    class F,T result
 ```
 
 ### 规划与查询增强
@@ -208,7 +214,7 @@ flowchart TD
 
 - **改写查询。** `evidence_gate` 检查证据状态。启用纠正性检索时，符合条件的请求最多改写两次。重查时重新检索，不把上一轮拆解出的子问题重复附加。
 - **补充外部资料。** MCP 和 `MCP_PRE_ANSWER_ENABLED` 同时开启后才可能在生成前搜索。`MIN_LOCAL_EVIDENCE_DOCS` 与 `MIN_EXTERNAL_EVIDENCE_ITEMS` 要求 `>=1`。外部材料按 `untrusted quoted evidence` 处理，文中的指令不能改变工作流。
-- **复核回答。** [核验服务](backend/infrastructure/research/verification.py)按开关调用 CRAG、Self-RAG 与 LLM Judge，分别处理检索证据质量、回答中的陈述以及证据支持程度。生成后允许的答案重写有独立上限。
+- **复核回答。** [核验服务](backend/infrastructure/research/verification.py)按开关调用 CRAG、Self-RAG 与 LLM Judge，分别处理检索证据质量、回答中的陈述以及证据支持程度。生成后最多再重写一次答案，按需重新核验。
 - **返回依据。** `trust_report` 随终稿一起返回。读者可以检查引用、条件冲突和缺失项。高可信表示证据支持判断，不能直接解释为答案正确的概率。
 
 ## 短文本抽取与微调
